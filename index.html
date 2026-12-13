@@ -62,8 +62,6 @@
   .hero .wrap{position:relative;z-index:2}
   .hero .kicker{color:#8FC4C9}
   .hero h1{margin:18px 0 20px}
-  .hero-wordmark{width:min(620px,72vw);margin:22px 0 28px}
-  .hero-wordmark img{display:block;width:100%;height:auto;filter:brightness(0) invert(1)}
   .hero p{max-width:44ch;color:#D5E2E4;font-size:clamp(17px,1.6vw,20px);margin:0}
   .hero .actions{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
   .btn{display:inline-flex;align-items:center;gap:9px;height:48px;padding:0 24px;border-radius:999px;
@@ -75,7 +73,6 @@
   .credit{position:relative;z-index:2;margin-top:44px;font-size:11.5px;letter-spacing:.06em;color:#8FA6AE}
 
   .glyph{position:absolute;right:-6%;top:14%;width:min(46vw,600px);opacity:.09;z-index:1;color:#fff}
-  .hero-watermark{position:absolute;right:8%;top:21%;width:min(31vw,420px);opacity:.2;z-index:1;filter:brightness(0) invert(1)}
 
   /* strip */
   .strip{background:var(--deep);color:#C9D6DA;border-top:1px solid rgba(255,255,255,.08)}
@@ -217,8 +214,6 @@
     nav{display:none}
     .specs li{grid-template-columns:1fr;gap:4px}
     .chapter{min-height:52svh}
-    .hero-wordmark{width:min(88vw,520px)}
-    .hero-watermark{right:-8%;top:24%;width:64vw;opacity:.14}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
@@ -248,11 +243,13 @@
   <!-- hero -->
   <section class="hero">
     <img class="bg" src="assets/hero.jpg" alt="Harbour water under a heavy sky" width="2200" height="1238" fetchpriority="high">
-    <img class="hero-watermark" src="assets/tide-trace-tideline-icon.svg" alt="" aria-hidden="true">
-    <img class="hero-watermark" src="assets/tide-trace-tideline-icon.svg" alt="" aria-hidden="true">
+    <svg class="glyph" viewBox="0 0 100 100" aria-hidden="true">
+      <path d="M6 62c14 4 18-10 30-16 12-6 20 2 24 10 5 9 12 12 20 8 6-3 9-9 10-15-6 20-18 30-33 30-16 0-27-9-32-16-4-6-10-8-19-1z" fill="currentColor"/>
+      <path d="M14 34c12-14 26-20 38-14 8 4 11 12 8 19-3 6-9 9-15 7 8-3 10-9 6-14-5-6-16-4-26 4-4 3-7 4-11-2z" fill="currentColor"/>
+    </svg>
     <div class="wrap">
       <div class="kicker">Amphibious survey robot · 2026</div>
-      <h1 class="hero-wordmark"><img src="assets/tide-trace-tideline-wordmark.svg" alt="TideTrace — Tide Line"></h1>
+      <h1>Trace the<br>tide line.</h1>
       <p>TideTrace surveys the boundary between water and land in one trip — water quality, four independent samples, floating litter and shore soil, each tied to the place and minute it came from.</p>
       <div class="actions">
         <a class="btn solid" href="#mission">Explore the project</a>
@@ -486,14 +483,17 @@
           <p class="bio">Owns how the machine is drawn, rendered and explained.</p>
         </div>
       </div>
-      <p class="small" style="margin-top:18px">Two names still to confirm with the team before this page goes public.</p>
+      <p class="small" style="margin-top:18px">Portraits are placeholders for now — three photos and two names still to come.</p>
 
       <div style="margin-top:clamp(56px,8vw,96px)">
         <div class="kicker">Field film</div>
         <h2 style="font-size:clamp(26px,3.4vw,40px);margin:12px 0 20px">The hull, on the water.</h2>
         <div class="video">
           <div class="ratio">
-            <iframe src="https://player.bilibili.com/player.html?isOutside=true&amp;aid=117750840236739&amp;bvid=BV1U7C8zsEFG&amp;cid=44284446894&amp;p=1" title="TideTrace project film on Bilibili" scrolling="no" frameborder="0" allowfullscreen="true"></iframe>
+            <video controls playsinline preload="metadata" poster="assets/film-poster.jpg">
+              <source src="assets/film.mp4" type="video/mp4">
+              Your browser does not support the video tag — <a href="assets/film.mp4">download the film</a>.
+            </video>
           </div>
           <p class="cap">Project film · 1′57″ · <span class="mono">BV1U7C8zsEFG</span> —
             <a href="https://www.bilibili.com/video/BV1U7C8zsEFG" target="_blank" rel="noopener">also on Bilibili</a></p>
