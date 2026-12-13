@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TideTrace — One survey. Water and shore.</title>
+<meta name="description" content="TideTrace is a compact amphibious robot that surveys the water–land boundary in one trip: water quality, four independent samples, floating litter and shore soil, each tied to its place and time.">
+<meta name="theme-color" content="#10293A">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TideTrace — One survey. Water and shore.">
+<meta property="og:description" content="A compact amphibious robot for shoreline surveys: water quality, four independent samples, floating litter and shore soil — traced back to the place and minute they came from.">
+<meta property="og:image" content="assets/render.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%2310293A'/%3E%3Cpath d='M5 19c4 0 4-4 8-4s4 4 8 4 4-4 6-4' stroke='%23F1F1EF' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#10293A;
+    --ink-2:#45606D;
+    --ink-3:#7B9099;
+    --paper:#F1F1EF;
+    --card:#FCFCFB;
+    --line:#D9DCDA;
+    --deep:#0B2432;
+    --coral:#D0524A;
+    --blue:#2E6E9E;
+    --pad:min(6vw, 84px);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font:400 17px/1.72 -apple-system,"Helvetica Neue","Segoe UI",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1180px,calc(100% - var(--pad)*2));margin:0 auto}
+
+  /* type */
+  .kicker{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--blue);font-weight:600}
+  h1,h2,h3{margin:0;font-weight:700;line-height:1.04;letter-spacing:-.02em}
+  h1{font-size:clamp(46px,8.2vw,118px);letter-spacing:-.045em}
+  h2{font-size:clamp(30px,4.6vw,54px)}
+  h3{font-size:20px;line-height:1.3;letter-spacing:-.01em}
+  .lede{font-size:clamp(17px,1.5vw,20px);line-height:1.75;color:var(--ink-2);max-width:52ch}
+  .small{font-size:13px;color:var(--ink-3)}
+
+  /* header */
+  header{position:fixed;inset:0 0 auto 0;z-index:30;height:64px;display:flex;align-items:center;padding:0 var(--pad);
+    background:rgba(241,241,239,.84);backdrop-filter:saturate(140%) blur(14px);-webkit-backdrop-filter:saturate(140%) blur(14px);
+    border-bottom:1px solid rgba(217,220,218,.9)}
+  header .bar{display:flex;align-items:center;justify-content:space-between;width:100%}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.18em;font-size:13px}
+  .logo svg{width:22px;height:22px;flex:none}
+  nav{display:flex;gap:26px}
+  nav a{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-2)}
+  nav a:hover{color:var(--coral)}
+
+  /* hero */
+  .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:130px 0 64px;
+    color:#F4F6F5;background:var(--deep);overflow:hidden}
+  .hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+  .hero::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(11,36,50,.5) 0%,rgba(11,36,50,.3) 40%,rgba(11,36,50,.94) 100%)}
+  .hero .wrap{position:relative;z-index:2}
+  .hero .kicker{color:#8FC4C9}
+  .hero h1{margin:18px 0 20px}
+  .hero p{max-width:44ch;color:#D5E2E4;font-size:clamp(17px,1.6vw,20px);margin:0}
+  .hero .actions{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:9px;height:48px;padding:0 24px;border-radius:999px;
+    font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;
+    border:1px solid rgba(255,255,255,.55);color:#fff;transition:.18s}
+  .btn:hover{background:rgba(255,255,255,.14)}
+  .btn.solid{background:#F1F1EF;color:var(--ink);border-color:#F1F1EF}
+  .btn.solid:hover{background:#fff}
+  .credit{position:relative;z-index:2;margin-top:44px;font-size:11.5px;letter-spacing:.06em;color:#8FA6AE}
+
+  .glyph{position:absolute;right:-6%;top:14%;width:min(46vw,600px);opacity:.09;z-index:1;color:#fff}
+
+  /* strip */
+  .strip{background:var(--deep);color:#C9D6DA;border-top:1px solid rgba(255,255,255,.08)}
+  .strip .wrap{display:flex;flex-wrap:wrap;gap:14px 34px;padding:18px 0;font-size:11.5px;
+    letter-spacing:.2em;text-transform:uppercase}
+  .strip b{color:#fff;font-weight:600}
+
+  /* chapter divider — the deck's chapter page */
+  .chapter{position:relative;display:grid;align-items:end;min-height:62svh;overflow:hidden;
+    background:var(--deep);color:#F2F5F5;padding:clamp(96px,14vw,160px) 0 clamp(38px,6vw,64px)}
+  .chapter img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45}
+  .chapter::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(11,36,50,.25) 0%,rgba(11,36,50,.62) 55%,rgba(11,36,50,.95) 100%)}
+  .chapter .wrap{position:relative;z-index:2}
+  .chapter .kicker{color:#8FC4C9}
+  .chapter h2{margin:16px 0 16px;font-size:clamp(40px,7.2vw,100px);letter-spacing:-.045em}
+  .chapter p{margin:0;max-width:46ch;color:#CFDDDF;font-size:clamp(16px,1.5vw,19px)}
+  .chapter .glyph{top:auto;bottom:-14%;right:-4%;opacity:.10}
+
+  /* content blocks */
+  section.block{padding:clamp(64px,8vw,104px) 0;border-top:1px solid var(--line)}
+  section.block.first{border-top:0}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:26px 24px}
+  .card .tag{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--coral);font-weight:600}
+  .card h3{margin:12px 0 8px}
+  .card p{margin:0;color:var(--ink-2);font-size:15.5px}
+  .card .meta{margin-top:14px;font-size:13px;color:var(--ink-3)}
+
+  .trio{display:grid;grid-template-columns:repeat(3,1fr);margin-top:46px;border-top:1px solid var(--ink)}
+  .trio div{padding:22px 26px 0 0}
+  .trio div + div{border-left:1px solid var(--line);padding-left:26px}
+  .trio .k{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);font-weight:600}
+  .trio p{margin:10px 0 0;font-size:19px;line-height:1.45;font-weight:600}
+
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,68px);align-items:center}
+  .split.tight{grid-template-columns:1fr 1fr}
+  .art{border-radius:4px;overflow:hidden;border:1px solid var(--line);background:#fff}
+  .art img{width:100%;height:auto;display:block}
+  .cap{margin-top:10px;font-size:12.5px;color:var(--ink-3)}
+  .wide{margin:clamp(40px,6vw,72px) 0 0}
+  .wide img{width:100%;border:1px solid var(--line);border-radius:4px}
+
+  .specs{margin:28px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+  .specs li{display:grid;grid-template-columns:150px 1fr;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .specs b{font-weight:600;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);padding-top:3px}
+
+  .gallery{display:grid;grid-template-columns:1fr;gap:clamp(22px,3vw,34px)}
+  .gallery figure{margin:0}
+
+  .process{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .process article{border-top:2px solid var(--ink);padding-top:18px}
+  .process b{font-size:11px;letter-spacing:.18em;color:var(--coral)}
+  .process h3{margin:10px 0 6px;font-size:18px}
+  .process p{margin:0;color:var(--ink-2);font-size:15px}
+
+  .team{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .person figure{margin:0}
+  .person img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center top;display:block;background:#F7F7F6;border:1px solid var(--line);border-radius:4px}
+  .person .who{margin-top:14px;font-weight:700;font-size:17px}
+  .person .role{font-size:13.5px;color:var(--ink-2)}
+  .person .bio{margin:8px 0 0;font-size:14px;line-height:1.55;color:var(--ink-2);max-width:32ch}
+
+  .video{border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#0B2432}
+  .ratio{position:relative;aspect-ratio:16/9;width:100%}
+  .ratio iframe,.ratio video{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#000;object-fit:contain}
+  .video .cap{padding:10px 14px;margin:0;background:var(--card);border-top:1px solid var(--line)}
+  .mono{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:12px;letter-spacing:.02em;color:var(--ink-2)}
+
+  .close{background:var(--deep);color:#EDF2F3;position:relative;overflow:hidden}
+  .close .wrap{position:relative;z-index:2}
+  .close p{font-size:clamp(26px,3.8vw,48px);line-height:1.2;letter-spacing:-.02em;margin:0;max-width:24ch;font-weight:700}
+  .close em{font-style:normal;color:#8FC4C9}
+  .close .glyph{top:auto;bottom:-20%;opacity:.07}
+
+  footer{background:var(--deep);color:#B9C8CD;padding:52px 0 40px;border-top:1px solid rgba(255,255,255,.08)}
+  footer .wrap{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap;align-items:flex-start}
+  footer .logo{color:#fff}
+  footer p{margin:10px 0 0;font-size:13.5px;max-width:40ch;color:#9FB2B8}
+  footer .cols{display:flex;gap:64px;flex-wrap:wrap;font-size:13.5px}
+  footer .cols div span{display:block;color:#7F949B;font-size:11px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:6px}
+  .fine{margin-top:36px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:11.5px;color:#7F949B}
+
+  /* specification row (Aphelion-style) */
+  .spec-row{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--card)}
+  .spec-row .wrap{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;padding:34px 0 30px}
+  .spec-row .cell{padding-right:18px}
+  .spec-row .cell + .cell{border-left:1px solid var(--line);padding-left:24px}
+  .spec-row kbd{display:block;font:600 10.5px/1.4 ui-monospace,monospace;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--ink-3);margin-bottom:8px}
+  .spec-row b{display:block;font-size:clamp(26px,3vw,38px);line-height:1;letter-spacing:-.03em}
+  .spec-row b small{font-size:.45em;letter-spacing:0;margin-left:2px;color:var(--ink-2)}
+  .spec-row span{display:block;margin-top:8px;font-size:13.5px;color:var(--ink-2)}
+
+  /* hero scroll cue */
+  .scroll-cue{position:absolute;right:var(--pad);bottom:28px;z-index:2;display:flex;align-items:center;gap:10px;
+    font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#8FA6AE}
+  .scroll-cue i{display:block;width:1px;height:34px;background:linear-gradient(#8FA6AE,transparent)}
+  @media (max-width:1000px){
+    .spec-row .wrap{grid-template-columns:repeat(2,1fr)}
+    .spec-row .cell + .cell{border-left:0;padding-left:0}
+    .scroll-cue{display:none}
+  }
+  /* 3D viewer */
+  .viewer-wrap{display:grid;grid-template-columns:1.55fr .75fr;gap:clamp(20px,3vw,34px);align-items:stretch}
+  .viewer{position:relative;border-radius:4px;overflow:hidden;min-height:430px;aspect-ratio:16/10;
+    background:radial-gradient(120% 130% at 62% 18%,#164a58 0%,#0B2432 62%)}
+  .viewer canvas{position:relative;z-index:2;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+  .viewer canvas:active{cursor:grabbing}
+  .viewer-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5;z-index:1;transition:opacity .5s}
+  .viewer.ready .viewer-poster{opacity:0}
+  .viewer-ui{position:absolute;left:16px;bottom:13px;z-index:3;font-size:10.5px;letter-spacing:.2em;
+    text-transform:uppercase;color:#8FB3BD}
+  .viewer-side{display:flex;flex-direction:column;justify-content:center}
+  .viewer-side h3{font-size:clamp(22px,2.4vw,28px);margin:10px 0 12px}
+  .viewer-side p{margin:0;color:var(--ink-2);font-size:15px}
+  .parts{display:grid;gap:8px;margin:20px 0 14px}
+  .parts button{text-align:left;background:transparent;border:1px solid var(--line);border-radius:4px;
+    padding:10px 12px;cursor:pointer;color:var(--ink);font:inherit;transition:.15s}
+  .parts button:hover{border-color:var(--ink-3)}
+  .parts button.on{border-color:var(--ink);background:var(--card)}
+  .parts .k{color:var(--coral);font-size:10.5px;letter-spacing:.2em}
+  .parts strong{display:block;font-size:14px;margin-top:2px}
+  .parts small{display:block;color:var(--ink-2);font-size:12.5px;margin-top:2px;line-height:1.45}
+  @media (max-width:1000px){
+    .viewer-wrap{grid-template-columns:1fr}
+    .viewer{aspect-ratio:4/3;min-height:320px}
+  }
+  @media (max-width:1000px){
+    .split,.split.tight{grid-template-columns:1fr}
+    .gallery{grid-template-columns:1fr}
+    .cards,.trio,.process,.team{grid-template-columns:1fr 1fr}
+    .trio div + div{border-left:0;padding-left:0}
+    .glyph{display:none}
+  }
+  @media (max-width:680px){
+    .cards,.trio,.process,.team{grid-template-columns:1fr}
+    nav{display:none}
+    .specs li{grid-template-columns:1fr;gap:4px}
+    .chapter{min-height:52svh}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{animation:none !important;transition:none !important}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a class="logo" href="#top" aria-label="TideTrace home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#10293A"/><path d="M5 19c4 0 4-4 8-4s4 4 8 4 4-4 6-4" stroke="#F1F1EF" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
+      TIDETRACE
+    </a>
+    <nav>
+      <a href="#mission">Mission</a>
+      <a href="#technology">Technology</a>
+      <a href="#record">Record</a>
+      <a href="#team">Team</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- hero -->
+  <section class="hero">
+    <img class="bg" src="assets/hero.jpg" alt="Harbour water under a heavy sky" width="2200" height="1238" fetchpriority="high">
+    <svg class="glyph" viewBox="0 0 100 100" aria-hidden="true">
+      <path d="M6 62c14 4 18-10 30-16 12-6 20 2 24 10 5 9 12 12 20 8 6-3 9-9 10-15-6 20-18 30-33 30-16 0-27-9-32-16-4-6-10-8-19-1z" fill="currentColor"/>
+      <path d="M14 34c12-14 26-20 38-14 8 4 11 12 8 19-3 6-9 9-15 7 8-3 10-9 6-14-5-6-16-4-26 4-4 3-7 4-11-2z" fill="currentColor"/>
+    </svg>
+    <div class="wrap">
+      <div class="kicker">Amphibious survey robot · 2026</div>
+      <h1>Trace the<br>tide line.</h1>
+      <p>TideTrace surveys the boundary between water and land in one trip — water quality, four independent samples, floating litter and shore soil, each tied to the place and minute it came from.</p>
+      <div class="actions">
+        <a class="btn solid" href="#mission">Explore the project</a>
+        <a class="btn" href="#technology">See the model</a>
+      </div>
+      <div class="credit">One survey. Water and shore.</div>
+    </div>
+    <div class="scroll-cue"><span>Scroll</span><i></i></div>
+  </section>
+
+  <div class="strip">
+    <div class="wrap">
+      <span><b>Map</b> water quality</span>
+      <span><b>Collect</b> floating litter</span>
+      <span><b>Sample</b> water and soil</span>
+      <span><b>Trace</b> every sample</span>
+    </div>
+  </div>
+
+
+  <div class="spec-row">
+    <div class="wrap">
+      <div class="cell"><kbd>Waypoints</kbd><b>4</b><span>A to D, one per syringe</span></div>
+      <div class="cell"><kbd>Samples / run</kbd><b>4<small>+1</small></b><span>Four water, one soil</span></div>
+      <div class="cell"><kbd>Legs</kbd><b>6</b><span>Three each side, curved</span></div>
+      <div class="cell"><kbd>Thrusters</kbd><b>2</b><span>Stern mounted, differential</span></div>
+      <div class="cell"><kbd>Log lines</kbd><b>1</b><span>Per action, written as it runs</span></div>
+    </div>
+  </div>
+  <!-- chapter 01 -->
+  <section class="chapter" id="mission">
+    <img class="bg" src="assets/chapter-1.jpg" alt="Container cranes at a working terminal" width="1800" height="771" loading="lazy">
+    <svg class="glyph" viewBox="0 0 100 100" aria-hidden="true">
+      <path d="M6 62c14 4 18-10 30-16 12-6 20 2 24 10 5 9 12 12 20 8 6-3 9-9 10-15-6 20-18 30-33 30-16 0-27-9-32-16-4-6-10-8-19-1z" fill="currentColor"/>
+      <path d="M14 34c12-14 26-20 38-14 8 4 11 12 8 19-3 6-9 9-15 7 8-3 10-9 6-14-5-6-16-4-26 4-4 3-7 4-11-2z" fill="currentColor"/>
+    </svg>
+    <div class="wrap">
+      <div class="kicker">Chapter 01</div>
+      <h2>The shoreline</h2>
+      <p>A nearshore survey is not one measurement. The water moves, the ground appears and disappears, and every sample carries a place and a minute with it.</p>
+    </div>
+  </section>
+
+  <section class="block first">
+    <div class="wrap">
+      <div class="cards">
+        <article class="card">
+          <div class="tag">Research question 01</div>
+          <h3>Can it cross?</h3>
+          <p>Stable movement from open water onto a suitable slope — and back again, without a crew wading in.</p>
+        </article>
+        <article class="card">
+          <div class="tag">Research question 02</div>
+          <h3>Can it collect?</h3>
+          <p>Independent water sampling, one shore soil sample and floating litter collection on the same hull.</p>
+        </article>
+        <article class="card">
+          <div class="tag">Research question 03</div>
+          <h3>Can we trace it?</h3>
+          <p>Every image, reading and action linked back to the container number, the waypoint and the minute.</p>
+        </article>
+      </div>
+
+      <div class="trio">
+        <div><div class="k">Mission</div><p>Survey water and land in one trip.</p></div>
+        <div><div class="k">Vision</div><p>Make shoreline change easy to track.</p></div>
+        <div><div class="k">Values</div><p>Field observation · Honest reporting · Traceability</p></div>
+      </div>
+
+      <figure class="wide">
+        <img src="assets/port.jpg" alt="Aerial view of Beilun port, Ningbo: container yards, cranes and the river mouth" width="2000" height="857" loading="lazy">
+        <figcaption class="cap">Beilun Port, Ningbo — where the field study started.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- chapter 02 -->
+  <section class="chapter" id="technology">
+    <img class="bg" src="assets/chapter-2.jpg" alt="Rigging and masts of a moored ship" width="1800" height="771" loading="lazy">
+    <div class="wrap">
+      <div class="kicker">Chapter 02</div>
+      <h2>The technology</h2>
+      <p>Six curved legs, twin thrusters and one sealed hull — with the computer, the samplers and the record built in from the first sketch.</p>
+    </div>
+  </section>
+
+  <section class="block first">
+    <div class="wrap">
+      <div class="viewer-wrap">
+        <div class="viewer" id="viewer">
+          <img class="viewer-poster" src="assets/render.jpg" alt="CAD render of the TideTrace hull">
+          <canvas id="viewer-canvas"></canvas>
+          <div class="viewer-ui">Drag to rotate · scroll to zoom</div>
+        </div>
+        <div class="viewer-side">
+          <div class="kicker">Inside the hull</div>
+          <h3>Turn it over.</h3>
+          <p>Four things do the work: two thrusters, six legs, one syringe line and a camera at the bow. Pick one to jump to that side of the hull.</p>
+          <div id="viewer-parts" class="parts"></div>
+          <p class="small">Real assembly, exported from the CAD STEP file · 86k triangles · drag to orbit, scroll to zoom.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap split" style="margin-top:clamp(44px,6vw,80px)">
+      <div>
+        <h3 style="font-size:clamp(24px,3vw,34px);margin-bottom:14px">Six legs, two thrusters, one hull.</h3>
+        <p class="lede">Twin thrusters sit at the stern and steer by varying thrust. Six curved legs rotate to lift the hull up a gentle slope. The Raspberry Pi runs the survey — thrusters, legs, water sampler and soil scoop — and writes one log line per action.</p>
+        <ul class="specs">
+          <li><b>Propulsion</b><span>Dual thrusters, differential steering</span></li>
+          <li><b>Legs</b><span>Six curved legs, three each side</span></li>
+          <li><b>Computer</b><span>Raspberry Pi 5 · Python control and log</span></li>
+          <li><b>Water</b><span>Four independent syringes, waypoints A–D</span></li>
+          <li><b>Soil</b><span>One surface scoop, stowed under the deck</span></li>
+          <li><b>Litter</b><span>Bow camera, guide wings, removable basket</span></li>
+          <li><b>Power</b><span>5 V for the computer, 12 V for the drive</span></li>
+        </ul>
+      </div>
+      <figure class="art" style="margin:0">
+        <img src="assets/render.jpg" alt="CAD render of the hull with twin thrusters, six stowed legs, Raspberry Pi, camera, guide wings and sampling syringe" width="2300" height="1438" loading="lazy">
+        <figcaption class="cap">Concept model — colours are illustrative.</figcaption>
+      </figure>
+    </div>
+
+    <div class="wrap split tight" style="margin-top:clamp(44px,6vw,80px)">
+      <figure class="art" style="margin:0">
+        <img src="assets/wiring.jpg" alt="Block diagram of the electronics: battery, buck converters, motor driver, Raspberry Pi, camera and sensors" width="1800" height="1102" loading="lazy">
+        <figcaption class="cap">Power and signal routing — 12 V drive, 5 V logic.</figcaption>
+      </figure>
+      <div>
+        <h3 style="font-size:24px">One battery, two voltages.</h3>
+        <p class="lede" style="margin-top:12px">The drive runs on 12 V and the computer on 5 V, with a motor driver and a servo controller between them. Every command that moves a mechanism also writes a line into the mission log, so a sample number can be traced back to the second it was taken.</p>
+      </div>
+    </div>
+
+    <div class="wrap" style="margin-top:clamp(44px,6vw,80px)">
+      <div class="gallery">
+        <figure class="art">
+          <img src="assets/views.jpg" alt="Six orthographic views of the hull assembly" width="2200" height="1141" loading="lazy">
+          <figcaption class="cap">One hull, six views · top, underside, three-quarter, rear, front</figcaption>
+        </figure>
+        <figure class="art">
+          <img src="assets/legs.jpg" alt="Detail drawing of the curved leg module and its servo" width="2000" height="1037" loading="lazy">
+          <figcaption class="cap">Leg module · exploded and side view</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- chapter 03 -->
+  <section class="chapter" id="record">
+    <img class="bg" src="assets/chapter-3.jpg" alt="A group walking out across a tidal flat at dusk" width="1800" height="771" loading="lazy">
+    <div class="wrap">
+      <div class="kicker">Chapter 03</div>
+      <h2>The record</h2>
+      <p>A sample is only worth a number if the number still means something a month later. That is the part most surveys lose.</p>
+    </div>
+  </section>
+
+  <section class="block first">
+    <div class="wrap">
+      <div class="cards">
+        <article class="card">
+          <div class="tag">Environment</div>
+          <h3>Water quality</h3>
+          <p>pH · temperature · turbidity · conductivity</p>
+          <div class="meta">Waypoint A–D · values pending the first field run</div>
+        </article>
+        <article class="card">
+          <div class="tag">Mission log</div>
+          <h3>Field events</h3>
+          <p>Position · timestamp · image · action state</p>
+          <div class="meta">Detection / collection / transition</div>
+        </article>
+        <article class="card">
+          <div class="tag">Samples</div>
+          <h3>Physical register</h3>
+          <p>Water container ID · soil ID · location</p>
+          <div class="meta">Numbering scheme under test</div>
+        </article>
+      </div>
+
+      <div class="split tight" style="margin-top:clamp(44px,6vw,80px)">
+        <figure class="art" style="margin:0">
+          <img src="assets/flow.jpg" alt="Block diagram linking hardware, control, software and traceability" width="1800" height="810" loading="lazy">
+          <figcaption class="cap">Hardware → control → software → traceability</figcaption>
+        </figure>
+        <div>
+          <h3 style="font-size:24px">Every module reports.</h3>
+          <p class="lede" style="margin-top:12px">The log is not a screenshot of a dashboard. Each command that moves a mechanism also writes a line, so a jar with a number on it can be traced back to the waypoint, the camera frame and the second it was filled.</p>
+        </div>
+      </div>
+
+      <div class="process" style="margin-top:clamp(44px,6vw,80px)">
+        <article><b>01</b><h3>Survey</h3><p>Follow the planned route and record water quality with a frame and a timestamp.</p></article>
+        <article><b>02</b><h3>Sample</h3><p>Trigger the A–D syringes at four waypoints, saving a container ID for each.</p></article>
+        <article><b>03</b><h3>Collect</h3><p>Approach a reachable floating object and guide it into the basket.</p></article>
+        <article><b>04</b><h3>Land</h3><p>Climb a gentle slope, stop, and take one surface soil sample.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- chapter 04 -->
+  <section class="chapter" id="team" style="min-height:52svh">
+    <div class="wrap">
+      <div class="kicker">Chapter 04</div>
+      <h2>The team</h2>
+      <p>A small group, split by what each person is answerable for — the hull, the electronics, the samplers and the record.</p>
+    </div>
+  </section>
+
+  <section class="block first">
+    <div class="wrap">
+      <div class="team">
+        <div class="person">
+          <figure><img src="assets/team-lucas.jpg" alt="Portrait of Lucas Chen" width="900" height="1125" loading="lazy"></figure>
+          <div class="who">Lucas Chen</div>
+          <div class="role">CEO · Team lead</div>
+          <p class="bio">Keeps the schedule, the pitch and the story the team tells outside the room.</p>
+        </div>
+        <div class="person">
+          <figure><img src="assets/team-2.jpg" alt="Portrait of a team member" width="900" height="1125" loading="lazy"></figure>
+          <div class="who">Name pending</div>
+          <div class="role">Chief Technology · CTO</div>
+          <p class="bio">Owns the hull, the six legs and every test record that proves them.</p>
+        </div>
+        <div class="person">
+          <figure><img src="assets/team-3.jpg" alt="Portrait of a team member" width="900" height="1125" loading="lazy"></figure>
+          <div class="who">Name pending</div>
+          <div class="role">Design Director</div>
+          <p class="bio">Owns how the machine is drawn, rendered and explained.</p>
+        </div>
+      </div>
+      <p class="small" style="margin-top:18px">Two names still to confirm with the team before this page goes public.</p>
+
+      <div style="margin-top:clamp(56px,8vw,96px)">
+        <div class="kicker">Field film</div>
+        <h2 style="font-size:clamp(26px,3.4vw,40px);margin:12px 0 20px">The hull, on the water.</h2>
+        <div class="video">
+          <div class="ratio">
+            <video controls playsinline preload="metadata" poster="assets/film-poster.jpg">
+              <source src="assets/film.mp4" type="video/mp4">
+              Your browser does not support the video tag — <a href="assets/film.mp4">download the film</a>.
+            </video>
+          </div>
+          <p class="cap">Project film · 1′57″ · <span class="mono">BV1U7C8zsEFG</span> —
+            <a href="https://www.bilibili.com/video/BV1U7C8zsEFG" target="_blank" rel="noopener">also on Bilibili</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block close">
+    <svg class="glyph" viewBox="0 0 100 100" aria-hidden="true">
+      <path d="M6 62c14 4 18-10 30-16 12-6 20 2 24 10 5 9 12 12 20 8 6-3 9-9 10-15-6 20-18 30-33 30-16 0-27-9-32-16-4-6-10-8-19-1z" fill="currentColor"/>
+      <path d="M14 34c12-14 26-20 38-14 8 4 11 12 8 19-3 6-9 9-15 7 8-3 10-9 6-14-5-6-16-4-26 4-4 3-7 4-11-2z" fill="currentColor"/>
+    </svg>
+    <div class="wrap">
+      <p>A simple prototype today, a <em>traceable shoreline system</em> tomorrow.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="logo" style="letter-spacing:.2em;font-size:13px">TIDETRACE</div>
+      <p>Amphibious environmental survey robot. One survey — water and shore.</p>
+    </div>
+    <div class="cols">
+      <div><span>Project</span>Conrad Challenge 2026</div>
+      <div><span>Contact</span>hello@tidetrace.example</div>
+      <div><span>Material</span>Deck · CAD · field notes</div>
+    </div>
+  </div>
+  <div class="wrap fine">
+    <span>© 2026 TideTrace · 潮界</span>
+    <span>Concept model. Figures and photographs from the project deck.</span>
+  </div>
+</footer>
+
+  <script src="assets/vendor/three.min.js"></script>
+  <script src="assets/model.js"></script>
+  <script src="assets/viewer.js"></script>
+</body>
+</html>
